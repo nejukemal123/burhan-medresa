@@ -1,9 +1,12 @@
+@'
 name: Build Android APK
 
 on:
   push:
-    branches: [ main ]
+    branches:
+      - main
   workflow_dispatch:
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -23,7 +26,7 @@ jobs:
         with:
           node-version: 20
 
-     - name: Build frontend and sync Capacitor
+      - name: Build frontend and sync Capacitor
         working-directory: frontend
         run: |
           npm ci --legacy-peer-deps || npm install --legacy-peer-deps
@@ -33,7 +36,7 @@ jobs:
           fi
           npx cap sync android
 
-     - name: Grant execute permission for gradlew
+      - name: Grant execute permission for gradlew
         run: |
           GRADLEW_PATH=$(find . -maxdepth 6 -name "gradlew" -type f | head -n 1)
           echo "Found gradlew at: $GRADLEW_PATH"
@@ -57,3 +60,4 @@ jobs:
         with:
           name: burhan-medresa-debug-apk
           path: ${{ env.ANDROID_DIR }}/app/build/outputs/apk/debug/app-debug.apk
+'@ | Set-Content -Path ".github/workflows/build-apk.yml" -Encoding UTF8
