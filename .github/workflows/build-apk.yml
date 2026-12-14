@@ -40,8 +40,8 @@ jobs:
       - name: Build Debug APK
         working-directory: frontend/android
         run: |
-          rm -rf ~/.gradle/caches/jars-*
-          ./gradlew assembleDebug --no-daemon --rerun-tasks
+          rm -rf ~/.gradle/caches
+          ./gradlew assembleDebug --no-daemon --no-build-cache --max-workers=1
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
