@@ -13,11 +13,11 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Set up JDK 21
+      - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 21
+          java-version: 17
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -39,9 +39,10 @@ jobs:
 
       - name: Build Debug APK
         working-directory: frontend/android
+        env:
+          GRADLE_USER_HOME: /tmp/gradle-home
         run: |
-          rm -rf ~/.gradle/caches
-          ./gradlew assembleDebug --no-daemon --no-build-cache --max-workers=1
+          ./gradlew assembleDebug --no-daemon --refresh-dependencies
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
