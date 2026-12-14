@@ -2,9 +2,8 @@ name: Build Android APK
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ main ]
   workflow_dispatch:
-
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -24,7 +23,7 @@ jobs:
         with:
           node-version: 20
 
-      - name: Build frontend and sync Capacitor
+     - name: Build frontend and sync Capacitor
         working-directory: frontend
         run: |
           npm ci --legacy-peer-deps || npm install --legacy-peer-deps
