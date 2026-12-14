@@ -2,7 +2,7 @@ name: Build Android APK
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ "main" ]
   workflow_dispatch:
 
 jobs:
@@ -33,16 +33,16 @@ jobs:
             npx cap add android
           fi
           npx cap sync android
-      - name: Grant execute permission for gradlew
-        working-directory: frontend/android
-        run: chmod +x gradlew
 
-   - name: Build Debug APK
+      - name: Grant execute permission for gradlew
+        run: chmod +x frontend/android/gradlew
+
+      - name: Build Debug APK
         working-directory: frontend/android
         run: |
           rm -rf ~/.gradle/caches/jars-*
-          chmod +x gradlew
- ./gradlew assembleDebug --no-daemon --rerun-tasks
+          ./gradlew assembleDebug --no-daemon --rerun-tasks
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
