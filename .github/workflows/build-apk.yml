@@ -34,11 +34,15 @@ jobs:
           fi
           npx cap sync android
 
-      - name: Grant execute permission for gradlew
+     - name: Grant execute permission for gradlew
         run: |
-          GRADLEW_PATH=$(find . -maxdepth 4 -name "gradlew" -type f | head -n 1)
+          GRADLEW_PATH=$(find . -maxdepth 6 -name "gradlew" -type f | head -n 1)
           echo "Found gradlew at: $GRADLEW_PATH"
-          test -n "$GRADLEW_PATH"
+          if [ -z "$GRADLEW_PATH" ]; then
+            echo "Listing android/gradlew files across workspace:"
+            find . -maxdepth 6 -iname "*gradle*"
+            exit 1
+          fi
           chmod +x "$GRADLEW_PATH"
           ANDROID_DIR=$(dirname "$GRADLEW_PATH")
           echo "ANDROID_DIR=$ANDROID_DIR" >> "$GITHUB_ENV"
@@ -54,9 +58,3 @@ jobs:
         with:
           name: burhan-medresa-debug-apk
           path: ${{ env.ANDROID_DIR }}/app/build/outputs/apk/debug/app-debug.apk
-
-      - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: burhan-medresa-debug-apk
-          path: frontend/android/app/build/outputs/apk/debug/app-debug.apk
